@@ -1728,3 +1728,30 @@ a:hover { color: var(--gold-200); }
   .prize-gallery-art { transform: translateZ(36px); }
 }
 .prize-controls .prize-playback { min-width: 86px; font-size: 14px; }
+
+.prize-controls [hidden] { display: none; }
+.prize-carousel.is-orbit {
+  display: block;
+  height: clamp(348px, 52vw, 490px);
+  padding: 0;
+  overflow: clip;
+  container-type: inline-size;
+  perspective: 1100px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.prize-carousel.is-orbit:active { cursor: grabbing; }
+.prize-carousel.is-orbit .prize {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: min(65%, 480px);
+  margin: 0;
+  background: linear-gradient(155deg, #1a2a43, #091529 76%);
+  box-shadow: 0 10px 30px #03081480;
+}
+.prize-carousel.is-orbit .prize-gallery-art {
+  height: clamp(130px, 25vw, 240px);
+  pointer-events: none;
+}

@@ -1,6 +1,6 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cards = [...document.querySelectorAll('#view-public :is(.prize,.prize-mini,.facts > li:first-child,.cause-stats > div:first-child)')];
+  const cards = [...document.querySelectorAll('#view-public :is(.prize-mini,.facts > li:first-child,.cause-stats > div:first-child)')];
   const pointer = new Map();
   let frame = 0;
   const clamp = value => Math.max(-1, Math.min(1, value));
@@ -43,91 +43,126 @@
 
 (() => {
   const track = document.getElementById('prize-carousel');
+  const cards = [...track.children];
   const previous = document.querySelector('[data-prize-prev]');
   const next = document.querySelector('[data-prize-next]');
   const playback = document.querySelector('[data-prize-playback]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const step = 2 * Math.PI / cards.length;
+  const speed = step / 2;
   let playing = !reducedMotion.matches;
   let inView = false;
-  let interacting = false;
-  let timer;
-  previous.parentElement.hidden = false;
+  let phase = 0;
+  let target = 0;
+  let lastFrame;
+  let frame;
+  let pointerStart;
+  let dragging = false;
 
-  function scheduleAutoAdvance() {
-    clearTimeout(timer);
-    if (!playing || !inView || interacting || document.hidden ||
-        document.body.classList.contains('organizer-open')) return;
-    timer = setTimeout(() => {
-      if (next.disabled) {
-        track.scrollTo({ left: 0, behavior: 'instant' });
-      } else {
-        move(1);
-      }
-      scheduleAutoAdvance();
-    }, 2000);
+  function paint() {
+    cards.forEach((card, index) => {
+      const angle = index * step - phase;
+      const depth = (Math.cos(angle) + 1) / 2;
+      const x = Math.sin(angle) * 46;
+      const y = (1 - depth) * -23;
+      const scale = .46 + depth * .54;
+      card.style.transform = `translate(-50%, -50%) translate(${x}cqw, ${y}px) rotateY(${-Math.sin(angle) * 24}deg) scale(${scale})`;
+      card.style.zIndex = String(Math.round(depth * 100));
+      card.style.opacity = String(.36 + depth * .64);
+    });
+  }
+
+  function animate(now) {
+    frame = undefined;
+    const dt = Math.min((now - (lastFrame ?? now)) / 1000, .05);
+    lastFrame = now;
+    if (playing && !dragging) target += speed * dt;
+    phase += (target - phase) * Math.min(1, dt * 12);
+    if (Math.abs(target - phase) < .001) phase = target;
+    paint();
+    schedule();
+  }
+
+  function schedule() {
+    if (!inView || document.hidden || reducedMotion.matches ||
+        (!playing && Math.abs(target - phase) < .001)) {
+      lastFrame = undefined;
+      return;
+    }
+    if (frame === undefined) frame = requestAnimationFrame(animate);
+  }
+
+  function move(direction) {
+    if (reducedMotion.matches) {
+      track.scrollBy({ left: direction * (cards[1].offsetLeft - cards[0].offsetLeft) });
+      return;
+    }
+    target = (Math.round(target / step) + direction) * step;
+    schedule();
   }
 
   function updatePlayback() {
+    playback.hidden = reducedMotion.matches;
     playback.textContent = playing ? 'Pause' : 'Play';
     playback.setAttribute('aria-label', playing ? 'Pause prize carousel' : 'Play prize carousel');
-    scheduleAutoAdvance();
+    if (!playing && !dragging) target = Math.round(phase / step) * step;
+    schedule();
   }
 
-  const visibility = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    scheduleAutoAdvance();
-  }, { threshold: .25 });
-  visibility.observe(track);
-  document.addEventListener('visibilitychange', scheduleAutoAdvance);
-  reducedMotion.addEventListener('change', () => {
+  function updateMotion() {
+    track.classList.toggle('is-orbit', !reducedMotion.matches);
     playing = !reducedMotion.matches;
+    if (reducedMotion.matches) {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      cards.forEach(card => {
+        card.style.removeProperty('transform');
+        card.style.removeProperty('z-index');
+        card.style.removeProperty('opacity');
+      });
+    } else {
+      paint();
+    }
     updatePlayback();
-  });
+  }
 
+  previous.parentElement.hidden = false;
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
   playback.addEventListener('click', () => {
     playing = !playing;
     updatePlayback();
   });
-  for (const event of ['pointerdown', 'focusin', 'keydown']) {
-    track.addEventListener(event, () => {
-      interacting = true;
-      scheduleAutoAdvance();
-    });
-  }
-  for (const event of ['pointerup', 'pointercancel']) {
-    window.addEventListener(event, () => {
-      interacting = track.contains(document.activeElement);
-      scheduleAutoAdvance();
-    });
-  }
-  track.addEventListener('focusout', () => {
-    interacting = false;
-    scheduleAutoAdvance();
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
   });
-  updatePlayback();
-
-  function updateButtons() {
-    previous.disabled = track.scrollLeft < 2;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-
-  function move(direction) {
-    const [first, second] = track.children;
-    track.scrollBy({
-      left: (second.offsetLeft - first.offsetLeft) * direction,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
-    });
-  }
-
-  previous.addEventListener('click', () => {
-    move(-1);
-    scheduleAutoAdvance();
+  track.addEventListener('pointerdown', event => {
+    if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
+    track.setPointerCapture(event.pointerId);
+    pointerStart = { x: event.clientX, phase };
+    dragging = true;
+    target = phase;
   });
-  next.addEventListener('click', () => {
-    move(1);
-    scheduleAutoAdvance();
+  track.addEventListener('pointermove', event => {
+    if (!dragging || !event.isPrimary) return;
+    target = pointerStart.phase + (pointerStart.x - event.clientX) / 125 * step;
+    schedule();
   });
-  track.addEventListener('scroll', updateButtons, { passive: true });
-  window.addEventListener('resize', updateButtons);
-  updateButtons();
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (!playing) target = Math.round(target / step) * step;
+    schedule();
+  }
+  track.addEventListener('lostpointercapture', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }, { threshold: .15 }).observe(track);
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', updateMotion);
+  updateMotion();
 })();
