@@ -40,3 +40,29 @@
   }
   schedule();
 })();
+
+(() => {
+  const track = document.getElementById('prize-carousel');
+  const previous = document.querySelector('[data-prize-prev]');
+  const next = document.querySelector('[data-prize-next]');
+  previous.parentElement.hidden = false;
+
+  function updateButtons() {
+    previous.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+
+  function move(direction) {
+    const [first, second] = track.children;
+    track.scrollBy({
+      left: (second.offsetLeft - first.offsetLeft) * direction,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+})();
