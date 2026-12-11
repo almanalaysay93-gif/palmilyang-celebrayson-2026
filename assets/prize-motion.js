@@ -64,7 +64,7 @@
         move(1);
       }
       scheduleAutoAdvance();
-    }, 3800);
+    }, 2000);
   }
 
   function updatePlayback() {
