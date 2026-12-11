@@ -1667,17 +1667,30 @@ a:hover { color: var(--gold-200); }
 #view-public .cause-band > div,
 #view-public #reserve > div,
 #view-public footer { position: relative; z-index: 2; }
+.facts li:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 4px;
+}
+.facts li:first-child :is(.fact-value, .fact-label) { grid-column: 1; }
+.facts li:first-child .fact-value { grid-row: 1; }
+.facts li:first-child .fact-label { grid-row: 2; }
 .ticket-photo {
-  display: block;
-  width: min(100%, 94px);
-  aspect-ratio: 2.1;
-  margin-bottom: 6px;
+  grid-area: 1 / 2 / 2 / 3;
+  align-self: center;
+  width: clamp(16px, 5.5vw, 38px);
+  aspect-ratio: 1.4;
   background: url("prize-art/ticket.webp") center / contain no-repeat;
+}
+@media (max-width: 370px) {
+  .facts li { padding-inline: 7px; }
+  .facts .fact-value { font-size: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.prize,.prize-mini,.facts > li:first-child,.cause-stats > div:first-child) { transform-style: preserve-3d; }
-  .ticket-photo { transform: translateZ(32px); }
-  :is(.prize-value,.mini-value,.fact-value,.cause-stats > div:first-child dd) { transform: translateZ(18px); }
+  .ticket-photo { translate: 0 0 18px; }
+  :is(.prize-value,.mini-value,.cause-stats > div:first-child dd) { transform: translateZ(18px); }
 }
 
 /* Prize carousel */

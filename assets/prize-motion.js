@@ -1,6 +1,6 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cards = [...document.querySelectorAll('#view-public :is(.prize-mini,.facts > li:first-child,.cause-stats > div:first-child)')];
+  const cards = [...document.querySelectorAll('#view-public :is(.prize-mini,.ticket-photo,.cause-stats > div:first-child)')];
   const pointer = new Map();
   let frame = 0;
   const clamp = value => Math.max(-1, Math.min(1, value));
