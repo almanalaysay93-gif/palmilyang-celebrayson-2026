@@ -44,6 +44,7 @@
 
   <!-- ============================ PUBLIC VIEW ============================ -->
   <div id="view-public">
+    <canvas id="fx" aria-hidden="true"></canvas>
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
@@ -126,9 +127,7 @@
         <div class="podium">
           <article class="prize prize-grand">
             <p class="prize-tier">Grand prize</p>
-            <div class="prize-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><rect x="5" y="9" width="38" height="25" rx="3" stroke="currentColor" stroke-width="2"/><path d="M19 39h10M24 34v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
+            <span class="prize-photo" aria-hidden="true" style="--photo-x:4%"></span>
             <h3>43-inch Smart TV</h3>
             <p class="prize-value">₱8,000</p>
             <p class="prize-note">One winner takes home the headline prize.</p>
@@ -136,18 +135,14 @@
 
           <article class="prize">
             <p class="prize-tier">Second prize</p>
-            <div class="prize-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><rect x="14" y="6" width="20" height="36" rx="4" stroke="currentColor" stroke-width="2"/><path d="M21 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="36" r="2" fill="currentColor"/></svg>
-            </div>
+            <span class="prize-photo" aria-hidden="true" style="--photo-x:51%"></span>
             <h3>Smartphone</h3>
             <p class="prize-value">₱4,000</p>
           </article>
 
           <article class="prize">
             <p class="prize-tier">Third prize</p>
-            <div class="prize-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><rect x="5" y="12" width="38" height="24" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2"/><path d="M10 18v12M38 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
+            <span class="prize-photo" aria-hidden="true" style="--photo-x:96%"></span>
             <h3>₱2,000 Cash</h3>
             <p class="prize-value">₱2,000</p>
           </article>
@@ -157,27 +152,27 @@
           <h3 class="remaining-title">Remaining prizes</h3>
           <ul class="remaining-grid" role="list">
             <li class="prize-mini">
-              <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="9" y="12" width="22" height="21" rx="4" stroke="currentColor" stroke-width="2"/><path d="M9 18h22" stroke="currentColor" stroke-width="2"/><path d="M17 27h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 33v3M27 33v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="mini-photo" aria-hidden="true" style="--photo-x:3%"></span>
               <span class="mini-body"><span class="mini-name">Air Fryer</span><span class="mini-qty">×1</span></span>
               <span class="mini-value">₱1,500</span>
             </li>
             <li class="prize-mini">
-              <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M14 15h12l2.5 19a2.5 2.5 0 0 1-2.5 2.8H14a2.5 2.5 0 0 1-2.5-2.8L14 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 15c1.5-3.5 9.5-3.5 11 0" stroke="currentColor" stroke-width="2"/><path d="M20 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="mini-photo" aria-hidden="true" style="--photo-x:24%"></span>
               <span class="mini-body"><span class="mini-name">Rice Packages</span><span class="mini-qty">×2</span></span>
               <span class="mini-value">₱1,500 <em>total</em></span>
             </li>
             <li class="prize-mini">
-              <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 17h24v11a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V17Z" stroke="currentColor" stroke-width="2"/><path d="M8 17a12 6 0 0 1 24 0" stroke="currentColor" stroke-width="2"/><path d="M20 11V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 27h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="mini-photo" aria-hidden="true" style="--photo-x:45%"></span>
               <span class="mini-body"><span class="mini-name">Rice Cooker</span><span class="mini-qty">×1</span></span>
               <span class="mini-value">₱1,000</span>
             </li>
             <li class="prize-mini">
-              <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="11" stroke="currentColor" stroke-width="2"/><path d="M20 16c1-4 4-6 8-6-2 3-4 5-8 6ZM20 16c-1-4-4-6-8-6 2 3 4 5 8 6ZM20 16c0 4 1 7 4 9-3-1-5-3-4-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="16" r="1.7" fill="currentColor"/><path d="M20 27v5M15 34h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="mini-photo" aria-hidden="true" style="--photo-x:67%"></span>
               <span class="mini-body"><span class="mini-name">Electric Fan</span><span class="mini-qty">×1</span></span>
               <span class="mini-value">₱1,000</span>
             </li>
             <li class="prize-mini">
-              <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 17h24l-3 14a3 3 0 0 1-3 2.4H14A3 3 0 0 1 11 31L8 17Z" stroke="currentColor" stroke-width="2"/><path d="M8 17c0-5 5.4-9 12-9s12 4 12 9" stroke="currentColor" stroke-width="2"/><path d="M20 8V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="mini-photo" aria-hidden="true" style="--photo-x:87%"></span>
               <span class="mini-body"><span class="mini-name">Media Noche Packages</span><span class="mini-qty">×2</span></span>
               <span class="mini-value">₱1,000 <em>total</em></span>
             </li>
@@ -525,5 +520,7 @@ Please confirm my ticket numbers. Thank you!</pre>
 </div>
 
 <script src="assets/app.js"></script>
+<script src="assets/hero3d.js" defer></script>
+<script src="assets/prize-motion.js" defer></script>
 </body>
 </html>
