@@ -1667,15 +1667,22 @@ a:hover { color: var(--gold-200); }
 #view-public .cause-band > div,
 #view-public #reserve > div,
 #view-public footer { position: relative; z-index: 2; }
-.prize-photo, .mini-photo {
+.prize-photo, .mini-photo, .ticket-photo {
   display: block;
   background: #0b2348 url("poster.jpg") var(--photo-x) 54% / 292% auto no-repeat;
   border-radius: 10px;
 }
 .prize-photo { width: min(100%, 260px); aspect-ratio: 1.62; margin: 12px auto; }
 .mini-photo { width: 48px; aspect-ratio: 1; background-size: 970% auto; background-position-y: 82%; }
+.ticket-photo {
+  width: min(100%, 94px);
+  aspect-ratio: 2.8;
+  margin-bottom: 6px;
+  background-size: 343% auto;
+  background-position: 5% 45%;
+}
 @media (prefers-reduced-motion: no-preference) {
   :is(.prize,.prize-mini,.facts > li:first-child,.cause-stats > div:first-child) { transform-style: preserve-3d; }
-  :is(.prize-photo,.mini-photo) { transform: translateZ(32px); }
+  :is(.prize-photo,.mini-photo,.ticket-photo) { transform: translateZ(32px); }
   :is(.prize-value,.mini-value,.fact-value,.cause-stats > div:first-child dd) { transform: translateZ(18px); }
 }
