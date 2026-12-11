@@ -1752,7 +1752,9 @@ a:hover { color: var(--gold-200); }
 
 .featured-prizes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 950px;
+  margin-inline: auto;
   gap: clamp(12px, 2vw, 24px);
 }
 .featured-prizes .prize {
@@ -1761,6 +1763,9 @@ a:hover { color: var(--gold-200); }
   background: linear-gradient(155deg, #20304b, #0b172c 76%);
 }
 .featured-prizes .prize-grand {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(70%, 550px);
   border-color: #e9bf7766;
   background: linear-gradient(155deg, #403749, #101b30 66%);
 }
@@ -1769,6 +1774,10 @@ a:hover { color: var(--gold-200); }
 .featured-prizes .prize-value { font-size: clamp(28px, 3.2vw, 44px); }
 .remaining-prizes-heading { margin: 40px 0 8px; }
 @media (max-width: 640px) {
-  .featured-prizes { grid-template-columns: 1fr; }
-  .featured-prizes .prize-gallery-art { height: clamp(210px, 61vw, 300px); }
+  .featured-prizes { gap: 10px; }
+  .featured-prizes .prize { padding: clamp(10px, 3vw, 16px); }
+  .featured-prizes .prize-gallery-art { height: clamp(88px, 27vw, 166px); }
+  .featured-prizes .prize-grand .prize-gallery-art { height: clamp(135px, 43vw, 230px); }
+  .featured-prizes .prize h3 { font-size: clamp(17px, 4.4vw, 24px); }
+  .featured-prizes .prize-value { font-size: clamp(20px, 5.8vw, 30px); }
 }
