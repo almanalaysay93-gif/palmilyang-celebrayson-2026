@@ -55,6 +55,7 @@
   let frame;
   let pointerStart;
   let dragging = false;
+  let frontIndex = -1;
 
   function paint() {
     cards.forEach((card, index) => {
@@ -77,6 +78,11 @@
     phase += (target - phase) * Math.min(1, dt * 12);
     if (Math.abs(target - phase) < .001) phase = target;
     paint();
+    const index = ((Math.round(phase / step) % cards.length) + cards.length) % cards.length;
+    if (index !== frontIndex) {
+      frontIndex = index;
+      track.dispatchEvent(new CustomEvent('prizefront', { detail: cards[index] }));
+    }
     schedule();
   }
 

@@ -1745,3 +1745,7 @@ a:hover { color: var(--gold-200); }
   height: clamp(130px, 25vw, 240px);
   pointer-events: none;
 }
+
+
+/* Anime.js drives these text entrances when motion is enabled. */
+.anime-titles .hero-copy > :is(#hero-title, .hero-sub, .hero-tagline) { animation: none; }
