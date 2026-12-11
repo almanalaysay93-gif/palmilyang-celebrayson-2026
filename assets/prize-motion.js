@@ -44,9 +44,6 @@
 (() => {
   const track = document.getElementById('prize-carousel');
   const cards = [...track.children];
-  const previous = document.querySelector('[data-prize-prev]');
-  const next = document.querySelector('[data-prize-next]');
-  const playback = document.querySelector('[data-prize-playback]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const step = 2 * Math.PI / cards.length;
   const speed = step / 2;
@@ -102,9 +99,6 @@
   }
 
   function updatePlayback() {
-    playback.hidden = reducedMotion.matches;
-    playback.textContent = playing ? 'Pause' : 'Play';
-    playback.setAttribute('aria-label', playing ? 'Pause prize carousel' : 'Play prize carousel');
     if (!playing && !dragging) target = Math.round(phase / step) * step;
     schedule();
   }
@@ -126,14 +120,15 @@
     updatePlayback();
   }
 
-  previous.parentElement.hidden = false;
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  playback.addEventListener('click', () => {
-    playing = !playing;
-    updatePlayback();
-  });
   track.addEventListener('keydown', event => {
+    if (event.code === 'Space' && !reducedMotion.matches) {
+      event.preventDefault();
+      if (!event.repeat) {
+        playing = !playing;
+        updatePlayback();
+      }
+      return;
+    }
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     move(event.key === 'ArrowRight' ? 1 : -1);

@@ -1681,14 +1681,6 @@ a:hover { color: var(--gold-200); }
 }
 
 /* Prize carousel */
-.prize-controls:not([hidden]) {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin: 0 0 12px;
-}
-.prize-controls button { min-width: 48px; font-size: 20px; }
-.prize-controls button:disabled { opacity: .4; cursor: default; }
 .prize-carousel {
   position: relative;
   display: grid;
@@ -1727,9 +1719,7 @@ a:hover { color: var(--gold-200); }
 @media (prefers-reduced-motion: no-preference) {
   .prize-gallery-art { transform: translateZ(36px); }
 }
-.prize-controls .prize-playback { min-width: 86px; font-size: 14px; }
 
-.prize-controls [hidden] { display: none; }
 .prize-carousel.is-orbit {
   display: block;
   height: clamp(348px, 52vw, 490px);
