@@ -45,7 +45,66 @@
   const track = document.getElementById('prize-carousel');
   const previous = document.querySelector('[data-prize-prev]');
   const next = document.querySelector('[data-prize-next]');
+  const playback = document.querySelector('[data-prize-playback]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
+  let inView = false;
+  let interacting = false;
+  let timer;
   previous.parentElement.hidden = false;
+
+  function scheduleAutoAdvance() {
+    clearTimeout(timer);
+    if (!playing || !inView || interacting || document.hidden ||
+        document.body.classList.contains('organizer-open')) return;
+    timer = setTimeout(() => {
+      if (next.disabled) {
+        track.scrollTo({ left: 0, behavior: 'instant' });
+      } else {
+        move(1);
+      }
+      scheduleAutoAdvance();
+    }, 3800);
+  }
+
+  function updatePlayback() {
+    playback.textContent = playing ? 'Pause' : 'Play';
+    playback.setAttribute('aria-label', playing ? 'Pause prize carousel' : 'Play prize carousel');
+    scheduleAutoAdvance();
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    scheduleAutoAdvance();
+  }, { threshold: .25 });
+  visibility.observe(track);
+  document.addEventListener('visibilitychange', scheduleAutoAdvance);
+  reducedMotion.addEventListener('change', () => {
+    playing = !reducedMotion.matches;
+    updatePlayback();
+  });
+
+  playback.addEventListener('click', () => {
+    playing = !playing;
+    updatePlayback();
+  });
+  for (const event of ['pointerdown', 'focusin', 'keydown']) {
+    track.addEventListener(event, () => {
+      interacting = true;
+      scheduleAutoAdvance();
+    });
+  }
+  for (const event of ['pointerup', 'pointercancel']) {
+    window.addEventListener(event, () => {
+      interacting = track.contains(document.activeElement);
+      scheduleAutoAdvance();
+    });
+  }
+  track.addEventListener('focusout', () => {
+    interacting = false;
+    scheduleAutoAdvance();
+  });
+  updatePlayback();
 
   function updateButtons() {
     previous.disabled = track.scrollLeft < 2;
@@ -56,12 +115,18 @@
     const [first, second] = track.children;
     track.scrollBy({
       left: (second.offsetLeft - first.offsetLeft) * direction,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
     });
   }
 
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
+  previous.addEventListener('click', () => {
+    move(-1);
+    scheduleAutoAdvance();
+  });
+  next.addEventListener('click', () => {
+    move(1);
+    scheduleAutoAdvance();
+  });
   track.addEventListener('scroll', updateButtons, { passive: true });
   window.addEventListener('resize', updateButtons);
   updateButtons();

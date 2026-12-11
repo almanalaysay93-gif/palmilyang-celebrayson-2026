@@ -1727,3 +1727,4 @@ a:hover { color: var(--gold-200); }
 @media (prefers-reduced-motion: no-preference) {
   .prize-gallery-art { transform: translateZ(36px); }
 }
+.prize-controls .prize-playback { min-width: 86px; font-size: 14px; }
