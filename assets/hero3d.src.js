@@ -175,10 +175,10 @@ function init() {
     new THREE.Color(0xbfd7ff), new THREE.Color(0xffd489),
   ];
 
-  function spawnBurst(x, y, z) {
-    const count = mobile ? 110 : 190;
-    const base = burstColors[(Math.random() * burstColors.length) | 0];
-    const tint = Math.random() > 0.6 ? burstColors[(Math.random() * burstColors.length) | 0] : base;
+  function spawnBurst(x, y, z, gold = false) {
+    const count = gold ? (mobile ? 65 : 105) : (mobile ? 110 : 190);
+    const base = gold ? burstColors[0] : burstColors[(Math.random() * burstColors.length) | 0];
+    const tint = !gold && Math.random() > 0.6 ? burstColors[(Math.random() * burstColors.length) | 0] : base;
     const speed = 2.2 + Math.random() * 2.6;
 
     // flash
@@ -363,7 +363,21 @@ function init() {
     clock.stop();
   }
 
-  window.__hero3d = { renderer, scene, camera, fw, fireworks, spawnBurst, clockNow: () => elapsed };
+  function burstAtScreen(x, y) {
+    if (!running || y < 0 || y > innerHeight) return;
+    camera.updateMatrixWorld();
+    world.updateMatrixWorld();
+    const point = new THREE.Vector3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5)
+      .unproject(camera);
+    const ray = point.sub(camera.position);
+    const z = -8;
+    const origin = camera.position.clone().addScaledVector(ray, (z - camera.position.z) / ray.z);
+    world.worldToLocal(origin);
+    spawnBurst(origin.x, origin.y, origin.z, true);
+    nextBurst = Math.max(nextBurst, elapsed + 1.8);
+  }
+
+  window.__hero3d = { renderer, scene, camera, fw, fireworks, spawnBurst, burstAtScreen, clockNow: () => elapsed };
 
   if (reduce) {
     // one quiet, static composition
