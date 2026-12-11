@@ -1749,3 +1749,26 @@ a:hover { color: var(--gold-200); }
 
 /* Anime.js drives these text entrances when motion is enabled. */
 .anime-titles .hero-copy > :is(#hero-title, .hero-sub, .hero-tagline) { animation: none; }
+
+.featured-prizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+.featured-prizes .prize {
+  min-width: 0;
+  padding: clamp(16px, 2.6vw, 32px);
+  background: linear-gradient(155deg, #20304b, #0b172c 76%);
+}
+.featured-prizes .prize-grand {
+  border-color: #e9bf7766;
+  background: linear-gradient(155deg, #403749, #101b30 66%);
+}
+.featured-prizes .prize-gallery-art { height: clamp(170px, 23vw, 280px); }
+.featured-prizes .prize h3 { font-size: clamp(22px, 2.8vw, 35px); }
+.featured-prizes .prize-value { font-size: clamp(28px, 3.2vw, 44px); }
+.remaining-prizes-heading { margin: 40px 0 8px; }
+@media (max-width: 640px) {
+  .featured-prizes { grid-template-columns: 1fr; }
+  .featured-prizes .prize-gallery-art { height: clamp(210px, 61vw, 300px); }
+}

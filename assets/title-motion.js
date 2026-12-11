@@ -44,14 +44,14 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const group = entry.target;
-      const children = group.querySelectorAll('h2, .section-kicker, .section-lede');
+      const children = group.querySelectorAll('h2, .section-kicker, .section-lede, .prize-tier, h3, .prize-value');
       if (group.classList.contains('section-head')) ignite(group.querySelector('h2'));
       reveal(children.length ? children : [group]);
       observer.unobserve(group);
     }
   }, { threshold: .25 });
 
-  document.querySelectorAll('#view-public :is(.section-head, figcaption, .cause-copy, #countdown-title)')
+  document.querySelectorAll('#view-public :is(.section-head, figcaption, .cause-copy, #countdown-title, .featured-prizes .prize, .remaining-prizes-heading)')
     .forEach(element => observer.observe(element));
 
   const carousel = document.getElementById('prize-carousel');
